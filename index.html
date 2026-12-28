@@ -7,7 +7,7 @@
   <meta name="description" content="Practical, lightweight, offline-first Android apps built with privacy in mind by AFS LifeApps.">
   <link rel="icon" type="image/png" href="https://raw.githubusercontent.com/AFS-LifeApps/assets/main/logo_afs_512x512.png">
   <style>
-    :root {
+        :root {
       --bg: #f8fafc;
       --surface: #ffffff;
       --text: #0f172a;
@@ -15,8 +15,10 @@
       --border: #e2e8f0;
       --accent: #2563eb;
       --accent-hover: #1d4ed8;
-      --badge-bg: #fef3c7;
-      --badge-text: #92400e;
+      --badge-soon-bg: #fef3c7;
+      --badge-soon-text: #92400e;
+      --badge-live-bg: #dcfce7;
+      --badge-live-text: #166534;
     }
 
     @media (prefers-color-scheme: dark) {
@@ -28,8 +30,10 @@
         --border: #334155;
         --accent: #60a5fa;
         --accent-hover: #93c5fd;
-        --badge-bg: #451a03;
-        --badge-text: #fde68a;
+        --badge-soon-bg: #451a03;
+        --badge-soon-text: #fde68a;
+        --badge-live-bg: #14532d;
+        --badge-live-text: #bbf7d0;
       }
     }
 
@@ -151,8 +155,16 @@
       font-weight: 600;
       padding: 0.25rem 0.65rem;
       border-radius: 999px;
-      background: var(--badge-bg);
-      color: var(--badge-text);
+    }
+
+    .badge-soon {
+      background: var(--badge-soon-bg);
+      color: var(--badge-soon-text);
+    }
+
+    .badge-live {
+      background: var(--badge-live-bg);
+      color: var(--badge-live-text);
     }
 
     .card p {
@@ -249,7 +261,7 @@
           <div class="card-body">
             <div class="card-header">
               <h3>Vacation Extender</h3>
-              <span class="badge">Coming Soon on Google Play</span>
+                <span class="badge badge-live">Available on Google Play</span>
             </div>
             <p>
               Maximize your time off. Vacation Extender analyzes the calendar to help you strategically combine your vacation days with public holidays and weekends.
