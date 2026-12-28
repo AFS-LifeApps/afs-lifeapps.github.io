@@ -112,6 +112,7 @@
     }
 
     .card {
+      position: relative;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 12px;
@@ -119,7 +120,28 @@
       display: flex;
       align-items: flex-start;
       gap: 1.25rem;
+      transition: border-color 0.15s ease, transform 0.15s ease;
     }
+
+    .card-link-overlay::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      border-radius: 12px;
+    }
+
+    .card:has(.card-link-overlay):hover {
+      border-color: var(--accent);
+      cursor: pointer;
+    }
+
+    /* Mantém os links secundários clicáveis acima do overlay */
+    .card .links a:not(.card-link-overlay) {
+      position: relative;
+      z-index: 2;
+    }
+
 
     .app-icon {
       width: 68px;
@@ -268,7 +290,7 @@
             </p>
             <div class="links">
               <!-- Descomente o link abaixo quando o app estiver publicado na Play Store -->
-              <!-- <a class="btn-primary" href="https://play.google.com/store/apps/details?id=SEU_PACKAGE_NAME" target="_blank" rel="noopener">Get it on Google Play</a> -->
+              <a class="btn-primary" href="https://play.google.com/store/apps/details?id=io.github.afslifeapps.vacation_extender" target="_blank" rel="noopener">Get it on Google Play</a>
               <a href="https://afs-lifeapps.github.io/legal/privacy-policy-en.html">Privacy Policy</a>
               <a href="https://afs-lifeapps.github.io/legal/terms-vacation-en.html">Terms of Use</a>
             </div>
